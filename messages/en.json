@@ -1,0 +1,25 @@
+{
+  "common": {
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "shop": "Shop",
+    "cart": "Cart",
+    "whatsapp": "WhatsApp",
+    "search": "Search",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chatOnWhatsApp": "Chat with us on WhatsApp",
+    "shopNow": "Shop now"
+  },
+  "footer": {
+    "shop": "Shop",
+    "help": "Help",
+    "company": "Company",
+    "contactUs": "Contact us",
+    "hours": "Business hours",
+    "followUs": "Follow us",
+    "rights": "All rights reserved.",
+    "gst": "GSTIN"
+  }
+}

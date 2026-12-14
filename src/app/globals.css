@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Design tokens — Vastra By RooMi
+ * Palette: deep maroon, cream, gold accents. Light theme is the default (and only theme in v1).
+ * Contrast (on --background #FBF7F0): foreground 15.9:1, primary 10.1:1, muted-foreground 6.4:1,
+ * gold-text 5.1:1 — all ≥ WCAG AA 4.5:1. Decorative --gold is NOT used for text.
+ */
+:root {
+  --background: #fbf7f0;
+  --foreground: #2b1b20;
+  --card: #ffffff;
+  --card-foreground: #2b1b20;
+  --popover: #ffffff;
+  --popover-foreground: #2b1b20;
+  --primary: #7a1e34;
+  --primary-foreground: #fbf7f0;
+  --primary-hover: #63172a;
+  --secondary: #f3eadb;
+  --secondary-foreground: #4a1422;
+  --muted: #f3eadb;
+  --muted-foreground: #66545a;
+  --accent: #f6ecd6;
+  --accent-foreground: #4a1422;
+  --gold: #c8a24c;
+  --gold-text: #7d5f1a;
+  --destructive: #b42318;
+  --success: #1f6f43;
+  --border: #e6d9c6;
+  --input: #d9c9b2;
+  --ring: #7a1e34;
+  --radius: 0.75rem;
+  --whatsapp: #1a7f45; /* darkened from brand #25D366 for 4.5:1 contrast with white text */
+  --bottom-bar-height: 4rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* room for the sticky mobile bottom bar */
+    padding-bottom: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance;
+  }
+  /* Visible, high-contrast focus for keyboard users everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (min-width: 768px) {
+    padding-inline: 1.5rem;
+  }
+}
